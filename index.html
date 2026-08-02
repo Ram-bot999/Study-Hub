@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyHub Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside>
+<h1>StudyHub</h1>
+<button class="nav active" data-screen="home">🏠 Home</button>
+<button class="nav" data-screen="calendar">📅 Calendar</button>
+<button class="nav" data-screen="planner">📚 Planner</button>
+<button class="nav" data-screen="notes">📝 Notes</button>
+<button class="nav" data-screen="quiz">🧠 Quiz</button>
+<button class="nav" data-screen="ai">🤖 AI</button>
+<button class="nav" data-screen="school">🏫 School</button>
+<button class="nav" data-screen="progress">📊 Progress</button>
+</aside>
+<main>
+<header><div><h2 id="title">Dashboard</h2><p id="date"></p></div><button id="theme">🌙</button></header>
+
+<section id="home" class="screen active">
+<div class="hero"><div><span class="eyebrow">STUDENT COMMAND CENTER</span><h2>Welcome back 👋</h2><p>Classes, homework, notes, quizzes and progress in one place.</p></div><div class="today"><b id="day"></b><strong id="clock"></strong></div></div>
+<div class="stats">
+<div class="stat"><span>Tasks left</span><b id="statTasks">0</b></div>
+<div class="stat"><span>Homework</span><b id="statHW">0</b></div>
+<div class="stat"><span>Notes</span><b id="statNotes">0</b></div>
+<div class="stat"><span>Progress</span><b id="statProgress">0%</b></div>
+</div>
+<div class="grid">
+<div class="card"><h3>📚 Today's focus</h3><div id="todayFocus"></div></div>
+<div class="card"><h3>⏰ Next class</h3><div id="nextClass"></div></div>
+<div class="card"><h3>📌 Upcoming homework</h3><div id="upcomingHW"></div></div>
+</div>
+</section>
+
+<section id="calendar" class="screen">
+<div class="card"><div class="row"><div><h2>Calendar</h2><p>Events, exams and deadlines.</p></div><button id="addEvent">+ Add Event</button></div><div id="events"></div></div>
+</section>
+
+<section id="planner" class="screen">
+<div class="card"><div class="row"><div><h2>Study Planner</h2><p>Turn homework into manageable tasks.</p></div><button id="addTask">+ Add Task</button></div><div id="tasks"></div></div>
+</section>
+
+<section id="notes" class="screen">
+<div class="card"><div class="row"><div><h2>Smart Notes</h2><p>Keep revision material organized.</p></div><button id="addNote">+ New Note</button></div><input id="search" placeholder="Search notes..."><div id="notesList" class="notes"></div></div>
+</section>
+
+<section id="quiz" class="screen">
+<div class="card"><span class="eyebrow">PRACTICE</span><h2>Quick Quiz</h2><p id="question">Start a quiz when you're ready.</p><div id="answers" class="answers"></div><button id="startQuiz">Start Quiz</button><p id="score"></p></div>
+</section>
+
+<section id="ai" class="screen">
+<div class="card"><span class="eyebrow">ASSISTANT</span><h2>Study AI</h2><p>Demo assistant interface. A real AI service can be connected later.</p>
+<div id="chat"></div><div class="chatrow"><input id="aiInput" placeholder="Ask about studying or planning..."><button id="send">Send</button></div></div>
+</section>
+
+<section id="school" class="screen">
+<div class="card schoolHero">
+<div><span class="eyebrow">SCHOOL HUB</span><h2>Your school dashboard</h2><p>Upload your timetable and homework schedule, then manage all 9 daily periods.</p></div>
+<div class="actions"><button id="uploadTimetable">📤 Upload timetable</button><button id="uploadHomework">📤 Upload homework schedule</button>
+<input id="timetableFile" type="file" accept=".csv,.txt,.json,.pdf,image/*" hidden>
+<input id="homeworkFile" type="file" accept=".csv,.txt,.json,.pdf,image/*" hidden></div>
+</div>
+
+<div class="grid two">
+<div class="card"><div class="row"><h3>🗓️ 9-Period Timetable</h3><button id="editPeriods">Edit</button></div><div id="periods"></div></div>
+<div class="card"><div class="row"><h3>📝 Homework Schedule</h3><button id="addHomework">+ Add</button></div><div id="homework"></div></div>
+</div>
+
+<div class="card"><h3>📎 Uploaded schedules</h3><p class="muted">Files are recorded locally in this starter app.</p><div id="uploads"></div></div>
+</section>
+
+<section id="progress" class="screen">
+<div class="card"><span class="eyebrow">OVERVIEW</span><h2>Your progress</h2><div class="bigbar"><i id="bigBar"></i></div><h3 id="bigPct">0% complete</h3><p>Complete planner tasks to improve your progress.</p></div>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
